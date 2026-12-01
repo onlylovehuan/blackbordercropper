@@ -74,11 +74,12 @@ jobs:
           rm -rf "$PWD/build/Payload/BlackBorderCropper.app/_CodeSignature"
 
           IPA_NAME="BlackBorderCropper-iOS27-unsigned.ipa"
-          (cd "$PWD/build" && zip -qry "$PWD/build/output/$IPA_NAME" Payload)
+          OUTPUT_IPA="$PWD/build/output/$IPA_NAME"
+          (cd "$PWD/build" && zip -qry "$OUTPUT_IPA" Payload)
 
           echo "已生成 IPA："
-          ls -lh "$PWD/build/output/$IPA_NAME"
-          unzip -l "$PWD/build/output/$IPA_NAME" | head -n 30
+          ls -lh "$OUTPUT_IPA"
+          unzip -l "$OUTPUT_IPA" | head -n 30
 
       - name: 上传 IPA 产物（Actions Artifacts）
         uses: actions/upload-artifact@v4
