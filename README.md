@@ -1,7 +1,11 @@
 # 黑边裁剪 (BlackBorderCropper)
 
 <p align="left">
-  <img src="BlackBorderCropper/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="BlackBorderCropper App Icon" width="96" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="BlackBorderCropper/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="BlackBorderCropper/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" />
+    <img src="BlackBorderCropper/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="BlackBorderCropper App Icon" width="88" />
+  </picture>
 </p>
 
 一款面向 **iOS 27+** 的原生 SwiftUI 工具应用，自动检测并裁剪相册截图上下的黑边，只保留有效画面内容，支持批量处理、保存后一键删除原图以及 iOS 快捷指令自动化。
