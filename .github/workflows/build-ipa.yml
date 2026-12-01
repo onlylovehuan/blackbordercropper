@@ -1,0 +1,131 @@
+name: Build Unsigned iOS 27 IPA
+
+on:
+  push:
+    branches: ["main", "master"]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "可选：自定义 Bundle Identifier（留空默认 com.example.BlackBorderCropper）"
+        required: false
+        default: ""
+      version:
+        description: "可选：自定义版本号（留空默认 1.0.0）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: 编译并打包无签名 IPA
+    runs-on: xcode-27
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 检查 Xcode 与 SDK 版本
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: 编译 Release 归档（无签名）
+        env:
+          INPUT_BUNDLE_ID: ${{ github.event.inputs.bundle_id }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          EXTRA_ARGS=()
+          if [ -n "$INPUT_BUNDLE_ID" ]; then
+            EXTRA_ARGS+=("PRODUCT_BUNDLE_IDENTIFIER=$INPUT_BUNDLE_ID")
+          fi
+          if [ -n "$INPUT_VERSION" ]; then
+            EXTRA_ARGS+=("MARKETING_VERSION=$INPUT_VERSION")
+          fi
+
+          xcodebuild clean archive \
+            -project BlackBorderCropper.xcodeproj \
+            -scheme BlackBorderCropper \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$PWD/build/BlackBorderCropper.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            "${EXTRA_ARGS[@]}"
+
+      - name: 打包为 .ipa（供自签工具安装）
+        run: |
+          APP_PATH="$PWD/build/BlackBorderCropper.xcarchive/Products/Applications/BlackBorderCropper.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: BlackBorderCropper.app not found at $APP_PATH"
+            exit 1
+          fi
+
+          rm -rf "$PWD/build/Payload" "$PWD/build/output"
+          mkdir -p "$PWD/build/Payload" "$PWD/build/output"
+          cp -R "$APP_PATH" "$PWD/build/Payload/"
+
+          # 移除可能存在的签名残留，便于自签工具（Sideloadly / AltStore / SideStore / 爱思助手等）重新签名
+          rm -rf "$PWD/build/Payload/BlackBorderCropper.app/_CodeSignature"
+
+          IPA_NAME="BlackBorderCropper-iOS27-unsigned.ipa"
+          (cd "$PWD/build" && zip -qry "$PWD/build/output/$IPA_NAME" Payload)
+
+          echo "已生成 IPA："
+          ls -lh "$PWD/build/output/$IPA_NAME"
+          unzip -l "$PWD/build/output/$IPA_NAME" | head -n 30
+
+      - name: 上传 IPA 产物（Actions Artifacts）
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackBorderCropper-iOS27-unsigned-ipa
+          path: build/output/*.ipa
+          retention-days: 30
+
+      - name: 发布到 GitHub Release（仅推送 v* 标签时触发）
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/output/*.ipa
+          generate_release_notes: true
+
+  unit-tests:
+    name: 运行黑边识别单元测试
+    runs-on: xcode-27
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 查找可用 iPhone 模拟器并运行测试
+        run: |
+          SIM_UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in sorted(data.get('devices', {}).items(), reverse=True):
+              if 'iOS' not in runtime:
+                  continue
+              for d in devices:
+                  if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                      print(d['udid'])
+                      sys.exit(0)
+          ")
+
+          if [ -z "$SIM_UDID" ]; then
+            echo "No available iPhone simulator found; falling back to generic iOS Simulator build-for-testing."
+            xcodebuild build-for-testing \
+              -project BlackBorderCropper.xcodeproj \
+              -scheme BlackBorderCropper \
+              -destination "generic/platform=iOS Simulator"
+          else
+            echo "Running tests on Simulator UDID: $SIM_UDID"
+            xcodebuild test \
+              -project BlackBorderCropper.xcodeproj \
+              -scheme BlackBorderCropper \
+              -destination "id=$SIM_UDID"
+          fi

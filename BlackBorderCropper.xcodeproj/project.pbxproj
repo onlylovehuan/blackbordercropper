@@ -1,0 +1,459 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00100010001000100010001 /* BlackBorderCropperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010001 /* BlackBorderCropperApp.swift */; };
+		B00100010001000100010002 /* CropOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010002 /* CropOptions.swift */; };
+		B00100010001000100010003 /* CropResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010003 /* CropResult.swift */; };
+		B00100010001000100010004 /* ScreenshotItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010004 /* ScreenshotItem.swift */; };
+		B00100010001000100010005 /* BlackBorderDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010005 /* BlackBorderDetector.swift */; };
+		B00100010001000100010006 /* ImageCropper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010006 /* ImageCropper.swift */; };
+		B00100010001000100010007 /* PhotoLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010007 /* PhotoLibrarySaver.swift */; };
+		B00100010001000100010008 /* CropWorkspaceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010008 /* CropWorkspaceViewModel.swift */; };
+		B00100010001000100010009 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010009 /* ContentView.swift */; };
+		B00100010001000100010010 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010010 /* EmptyStateView.swift */; };
+		B00100010001000100010011 /* CropEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010011 /* CropEditorView.swift */; };
+		B00100010001000100010012 /* CropOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010012 /* CropOverlayView.swift */; };
+		B00100010001000100010013 /* BatchThumbnailStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010013 /* BatchThumbnailStripView.swift */; };
+		B00100010001000100010014 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010014 /* SettingsSheetView.swift */; };
+		B00100010001000100010015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010015 /* Assets.xcassets */; };
+		B00200010001000100010001 /* BlackBorderDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00200010001000100010001 /* BlackBorderDetectorTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D00100010001000100010001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 010100010001000100010001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 020100010001000100010001;
+			remoteInfo = BlackBorderCropper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F00100010001000100010000 /* BlackBorderCropper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BlackBorderCropper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00100010001000100010001 /* BlackBorderCropperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackBorderCropperApp.swift; sourceTree = "<group>"; };
+		F00100010001000100010002 /* CropOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropOptions.swift; sourceTree = "<group>"; };
+		F00100010001000100010003 /* CropResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropResult.swift; sourceTree = "<group>"; };
+		F00100010001000100010004 /* ScreenshotItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotItem.swift; sourceTree = "<group>"; };
+		F00100010001000100010005 /* BlackBorderDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackBorderDetector.swift; sourceTree = "<group>"; };
+		F00100010001000100010006 /* ImageCropper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCropper.swift; sourceTree = "<group>"; };
+		F00100010001000100010007 /* PhotoLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaver.swift; sourceTree = "<group>"; };
+		F00100010001000100010008 /* CropWorkspaceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropWorkspaceViewModel.swift; sourceTree = "<group>"; };
+		F00100010001000100010009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F00100010001000100010010 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		F00100010001000100010011 /* CropEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropEditorView.swift; sourceTree = "<group>"; };
+		F00100010001000100010012 /* CropOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropOverlayView.swift; sourceTree = "<group>"; };
+		F00100010001000100010013 /* BatchThumbnailStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchThumbnailStripView.swift; sourceTree = "<group>"; };
+		F00100010001000100010014 /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
+		F00100010001000100010015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00200010001000100010000 /* BlackBorderCropperTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlackBorderCropperTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00200010001000100010001 /* BlackBorderDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackBorderDetectorTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00100010001000100010001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00200010001000100010001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E00000010001000100010001 = {
+			isa = PBXGroup;
+			children = (
+				E00100010001000100010001 /* BlackBorderCropper */,
+				E00200010001000100010001 /* BlackBorderCropperTests */,
+				E00900010001000100010001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E00100010001000100010001 /* BlackBorderCropper */ = {
+			isa = PBXGroup;
+			children = (
+				E00100010001000100010002 /* App */,
+				E00100010001000100010003 /* Models */,
+				E00100010001000100010004 /* Services */,
+				E00100010001000100010005 /* ViewModels */,
+				E00100010001000100010006 /* Views */,
+				E00100010001000100010007 /* Resources */,
+			);
+			path = BlackBorderCropper;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010001 /* BlackBorderCropperApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010002 /* CropOptions.swift */,
+				F00100010001000100010003 /* CropResult.swift */,
+				F00100010001000100010004 /* ScreenshotItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010005 /* BlackBorderDetector.swift */,
+				F00100010001000100010006 /* ImageCropper.swift */,
+				F00100010001000100010007 /* PhotoLibrarySaver.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010005 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010008 /* CropWorkspaceViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010009 /* ContentView.swift */,
+				F00100010001000100010010 /* EmptyStateView.swift */,
+				F00100010001000100010011 /* CropEditorView.swift */,
+				F00100010001000100010012 /* CropOverlayView.swift */,
+				F00100010001000100010013 /* BatchThumbnailStripView.swift */,
+				F00100010001000100010014 /* SettingsSheetView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010007 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010015 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E00200010001000100010001 /* BlackBorderCropperTests */ = {
+			isa = PBXGroup;
+			children = (
+				F00200010001000100010001 /* BlackBorderDetectorTests.swift */,
+			);
+			path = BlackBorderCropperTests;
+			sourceTree = "<group>";
+		};
+		E00900010001000100010001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010000 /* BlackBorderCropper.app */,
+				F00200010001000100010000 /* BlackBorderCropperTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		020100010001000100010001 /* BlackBorderCropper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00100010001000100010001 /* Build configuration list for PBXNativeTarget "BlackBorderCropper" */;
+			buildPhases = (
+				030100010001000100010001 /* Sources */,
+				A00100010001000100010001 /* Frameworks */,
+				040100010001000100010001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BlackBorderCropper;
+			productName = BlackBorderCropper;
+			productReference = F00100010001000100010000 /* BlackBorderCropper.app */;
+			productType = "com.apple.product-type.application";
+		};
+		020200010001000100010001 /* BlackBorderCropperTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00200010001000100010001 /* Build configuration list for PBXNativeTarget "BlackBorderCropperTests" */;
+			buildPhases = (
+				030200010001000100010001 /* Sources */,
+				A00200010001000100010001 /* Frameworks */,
+				040200010001000100010001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D00200010001000100010001 /* PBXTargetDependency */,
+			);
+			name = BlackBorderCropperTests;
+			productName = BlackBorderCropperTests;
+			productReference = F00200010001000100010000 /* BlackBorderCropperTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		010100010001000100010001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					020100010001000100010001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					020200010001000100010001 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 020100010001000100010001;
+					};
+				};
+			};
+			buildConfigurationList = C00000010001000100010001 /* Build configuration list for PBXProject "BlackBorderCropper" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = E00000010001000100010001;
+			productRefGroup = E00900010001000100010001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				020100010001000100010001 /* BlackBorderCropper */,
+				020200010001000100010001 /* BlackBorderCropperTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		040100010001000100010001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00100010001000100010015 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		040200010001000100010001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		030100010001000100010001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00100010001000100010001 /* BlackBorderCropperApp.swift in Sources */,
+				B00100010001000100010002 /* CropOptions.swift in Sources */,
+				B00100010001000100010003 /* CropResult.swift in Sources */,
+				B00100010001000100010004 /* ScreenshotItem.swift in Sources */,
+				B00100010001000100010005 /* BlackBorderDetector.swift in Sources */,
+				B00100010001000100010006 /* ImageCropper.swift in Sources */,
+				B00100010001000100010007 /* PhotoLibrarySaver.swift in Sources */,
+				B00100010001000100010008 /* CropWorkspaceViewModel.swift in Sources */,
+				B00100010001000100010009 /* ContentView.swift in Sources */,
+				B00100010001000100010010 /* EmptyStateView.swift in Sources */,
+				B00100010001000100010011 /* CropEditorView.swift in Sources */,
+				B00100010001000100010012 /* CropOverlayView.swift in Sources */,
+				B00100010001000100010013 /* BatchThumbnailStripView.swift in Sources */,
+				B00100010001000100010014 /* SettingsSheetView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		030200010001000100010001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00200010001000100010001 /* BlackBorderDetectorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D00200010001000100010001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 020100010001000100010001 /* BlackBorderCropper */;
+			targetProxy = D00100010001000100010001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C00000010001000100010002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C00000010001000100010003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C00100010001000100010002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "黑边裁剪";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要访问相册写入权限，以便将裁剪黑边后的截图保存到您的相册。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BlackBorderCropper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C00100010001000100010003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "黑边裁剪";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要访问相册写入权限，以便将裁剪黑边后的截图保存到您的相册。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BlackBorderCropper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C00200010001000100010002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BlackBorderCropperTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BlackBorderCropper.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BlackBorderCropper";
+			};
+			name = Debug;
+		};
+		C00200010001000100010003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BlackBorderCropperTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BlackBorderCropper.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BlackBorderCropper";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000010001000100010001 /* Build configuration list for PBXProject "BlackBorderCropper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000010001000100010002 /* Debug */,
+				C00000010001000100010003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00100010001000100010001 /* Build configuration list for PBXNativeTarget "BlackBorderCropper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00100010001000100010002 /* Debug */,
+				C00100010001000100010003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00200010001000100010001 /* Build configuration list for PBXNativeTarget "BlackBorderCropperTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00200010001000100010002 /* Debug */,
+				C00200010001000100010003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 010100010001000100010001 /* Project object */;
+}
