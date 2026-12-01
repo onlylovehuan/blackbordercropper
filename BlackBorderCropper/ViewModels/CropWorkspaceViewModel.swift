@@ -31,6 +31,7 @@ final class CropWorkspaceViewModel {
 
     var isLoadingPhotos: Bool = false
     var isBatchSaving: Bool = false
+    var isDeletingOriginals: Bool = false
     var isPreviewingCropped: Bool = false
 
     var previewCroppedImage: UIImage?
@@ -63,6 +64,10 @@ final class CropWorkspaceViewModel {
         items.filter { $0.saveState == .saved }.count
     }
 
+    var deletableSavedOriginalCount: Int {
+        items.filter(\.canDeleteOriginal).count
+    }
+
     // MARK: - Loading from PhotosPicker
 
     func loadPickedItems(_ pickerItems: [PhotosPickerItem]) async {
@@ -82,6 +87,7 @@ final class CropWorkspaceViewModel {
 
         for (index, pickerItem) in pickerItems.enumerated() {
             do {
+                let assetID = pickerItem.itemIdentifier
                 guard let rawData = try await pickerItem.loadTransferable(type: Data.self) else {
                     continue
                 }
@@ -95,6 +101,7 @@ final class CropWorkspaceViewModel {
                     let thumb = cropper.makeThumbnail(from: normalized, maxDimension: 220)
 
                     return ScreenshotItem(
+                        assetIdentifier: assetID,
                         originalImage: normalized,
                         thumbnail: thumb,
                         pixelSize: detection.pixelSize,
@@ -293,6 +300,9 @@ final class CropWorkspaceViewModel {
         await saveItem(at: idx)
         if items.indices.contains(idx), items[idx].saveState == .saved {
             showToast("已保存到系统相册")
+            if options.promptDeleteOriginalsAfterSave && items[idx].canDeleteOriginal {
+                await deleteCurrentOriginal()
+            }
         }
     }
 
@@ -330,8 +340,53 @@ final class CropWorkspaceViewModel {
 
         if failCount == 0 {
             showToast("已全部保存（\(successCount) 张）到相册")
+            if options.promptDeleteOriginalsAfterSave && deletableSavedOriginalCount > 0 {
+                await deleteAllSavedOriginals()
+            }
         } else {
             errorMessage = "保存完成：成功 \(successCount) 张，失败 \(failCount) 张。"
+        }
+    }
+
+    // MARK: - Deleting Original Screenshots
+
+    func deleteCurrentOriginal() async {
+        guard let item = selectedItem, item.canDeleteOriginal, let assetID = item.assetIdentifier else {
+            return
+        }
+        await deleteOriginals(forItemIDs: [item.id], assetIdentifiers: [assetID])
+    }
+
+    func deleteAllSavedOriginals() async {
+        let targets = items.filter(\.canDeleteOriginal)
+        let itemIDs = targets.map(\.id)
+        let assetIDs = targets.compactMap(\.assetIdentifier)
+        guard !assetIDs.isEmpty else { return }
+
+        await deleteOriginals(forItemIDs: itemIDs, assetIdentifiers: assetIDs)
+    }
+
+    private func deleteOriginals(forItemIDs itemIDs: [UUID], assetIdentifiers: [String]) async {
+        guard !isDeletingOriginals else { return }
+        isDeletingOriginals = true
+        defer { isDeletingOriginals = false }
+
+        do {
+            let deletedCount = try await saver.deleteOriginalAssets(identifiers: assetIdentifiers)
+            let idSet = Set(itemIDs)
+            for idx in items.indices where idSet.contains(items[idx].id) {
+                items[idx].isOriginalDeleted = true
+            }
+
+            if deletedCount > 0 {
+                showToast(deletedCount == 1 ? "原图已移至“最近删除”" : "已将 \(deletedCount) 张原图移至“最近删除”")
+            } else {
+                showToast("相册中未找到对应原图（可能已被删除）")
+            }
+        } catch PhotoLibraryError.userCancelled {
+            // User cancelled the native iOS deletion confirmation sheet; do nothing.
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 

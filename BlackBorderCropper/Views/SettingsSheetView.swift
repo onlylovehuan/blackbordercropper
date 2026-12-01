@@ -51,11 +51,13 @@ struct SettingsSheetView: View {
                         }
                     }
 
+                    Toggle("保存后自动提示删除原图", isOn: $options.promptDeleteOriginalsAfterSave)
+
                     Toggle("相册选择器仅显示截图", isOn: $screenshotsOnlyFilter)
                 } header: {
                     Text("相册与导出")
                 } footer: {
-                    Text("如果图片是从微信、网页等保存下来的截图，可关闭“仅显示截图”以便从全部相册中选取。")
+                    Text("删除原图前会弹出系统确认框，已删除的原图会移入相册“最近删除”并保留 30 天。如果图片是从微信、网页保存下来的截图，可关闭“仅显示截图”以便从全部相册选取。")
                 }
             }
             .navigationTitle("裁剪设置")

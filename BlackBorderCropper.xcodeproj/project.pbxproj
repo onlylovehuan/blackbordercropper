@@ -22,6 +22,7 @@
 		B00100010001000100010013 /* BatchThumbnailStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010013 /* BatchThumbnailStripView.swift */; };
 		B00100010001000100010014 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010014 /* SettingsSheetView.swift */; };
 		B00100010001000100010015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010015 /* Assets.xcassets */; };
+		B00100010001000100010016 /* CropBlackBordersIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010001000100010016 /* CropBlackBordersIntent.swift */; };
 		B00200010001000100010001 /* BlackBorderDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00200010001000100010001 /* BlackBorderDetectorTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -52,6 +53,7 @@
 		F00100010001000100010013 /* BatchThumbnailStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchThumbnailStripView.swift; sourceTree = "<group>"; };
 		F00100010001000100010014 /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
 		F00100010001000100010015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00100010001000100010016 /* CropBlackBordersIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropBlackBordersIntent.swift; sourceTree = "<group>"; };
 		F00200010001000100010000 /* BlackBorderCropperTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlackBorderCropperTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F00200010001000100010001 /* BlackBorderDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackBorderDetectorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -91,6 +93,7 @@
 				E00100010001000100010004 /* Services */,
 				E00100010001000100010005 /* ViewModels */,
 				E00100010001000100010006 /* Views */,
+				E00100010001000100010008 /* Intents */,
 				E00100010001000100010007 /* Resources */,
 			);
 			path = BlackBorderCropper;
@@ -151,6 +154,14 @@
 				F00100010001000100010015 /* Assets.xcassets */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		E00100010001000100010008 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				F00100010001000100010016 /* CropBlackBordersIntent.swift */,
+			);
+			path = Intents;
 			sourceTree = "<group>";
 		};
 		E00200010001000100010001 /* BlackBorderCropperTests */ = {
@@ -284,6 +295,7 @@
 				B00100010001000100010012 /* CropOverlayView.swift in Sources */,
 				B00100010001000100010013 /* BatchThumbnailStripView.swift in Sources */,
 				B00100010001000100010014 /* SettingsSheetView.swift in Sources */,
+				B00100010001000100010016 /* CropBlackBordersIntent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,6 +373,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "黑边裁剪";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要访问相册写入权限，以便将裁剪黑边后的截图保存到您的相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册权限，以便在您确认后删除已裁剪保存的原截图。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -385,6 +398,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "黑边裁剪";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要访问相册写入权限，以便将裁剪黑边后的截图保存到您的相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册权限，以便在您确认后删除已裁剪保存的原截图。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

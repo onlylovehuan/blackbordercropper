@@ -24,6 +24,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: 黑边裁剪
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: 需要访问相册写入权限，以便将裁剪黑边后的截图保存到您的相册。
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: 需要访问相册权限，以便在您确认后删除已裁剪保存的原截图。
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight

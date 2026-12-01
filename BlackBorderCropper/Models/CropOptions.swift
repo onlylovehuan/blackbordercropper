@@ -1,6 +1,6 @@
 import Foundation
 
-/// Configuration options for automatic black-border detection and image export.
+/// Configuration options for automatic black-border detection, export, and cleanup.
 struct CropOptions: Equatable, Sendable {
     /// Maximum RGB channel value (0...60) considered "near-black".
     /// Default 18 handles pure OLED black as well as slight video/JPEG compression noise.
@@ -20,6 +20,9 @@ struct CropOptions: Equatable, Sendable {
 
     /// Export format when saving cropped images to Photos.
     var exportFormat: ExportFormat = .png
+
+    /// Automatically prompt the iOS deletion dialog for original screenshots right after saving.
+    var promptDeleteOriginalsAfterSave: Bool = false
 
     enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         case png = "PNG"

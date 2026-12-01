@@ -4,6 +4,11 @@ import UIKit
 /// Represents one loaded screenshot in the editing queue.
 struct ScreenshotItem: Identifiable, Sendable {
     let id: UUID
+
+    /// Original `PHAsset.localIdentifier` from `PhotosPickerItem.itemIdentifier`,
+    /// used to support deleting the original screenshot after saving.
+    let assetIdentifier: String?
+
     let originalImage: UIImage
     let thumbnail: UIImage
     let pixelSize: CGSize
@@ -20,6 +25,9 @@ struct ScreenshotItem: Identifiable, Sendable {
     /// Save status for batch/single export feedback.
     var saveState: SaveState = .idle
 
+    /// Whether the original screenshot in Photos has been deleted.
+    var isOriginalDeleted: Bool = false
+
     enum SaveState: Equatable, Sendable {
         case idle
         case saving
@@ -29,17 +37,23 @@ struct ScreenshotItem: Identifiable, Sendable {
 
     init(
         id: UUID = UUID(),
+        assetIdentifier: String? = nil,
         originalImage: UIImage,
         thumbnail: UIImage,
         pixelSize: CGSize,
         autoInsets: NormalizedCropInsets
     ) {
         self.id = id
+        self.assetIdentifier = assetIdentifier
         self.originalImage = originalImage
         self.thumbnail = thumbnail
         self.pixelSize = pixelSize
         self.autoInsets = autoInsets
         self.activeInsets = autoInsets
+    }
+
+    var canDeleteOriginal: Bool {
+        saveState == .saved && assetIdentifier != nil && !isOriginalDeleted
     }
 
     var cropRect: CGRect {

@@ -113,9 +113,15 @@ struct ContentView: View {
                     await viewModel.loadPickedItems(picked)
                 }
             }
-            .onChange(of: viewModel.options) { _, _ in
-                Task {
-                    await viewModel.reanalyzeAll()
+            .onChange(of: viewModel.options) { oldValue, newValue in
+                let detectionChanged = oldValue.blackThreshold != newValue.blackThreshold
+                    || oldValue.noiseTolerance != newValue.noiseTolerance
+                    || oldValue.ignoreSystemChrome != newValue.ignoreSystemChrome
+                    || oldValue.cropHorizontalBorders != newValue.cropHorizontalBorders
+                if detectionChanged {
+                    Task {
+                        await viewModel.reanalyzeAll()
+                    }
                 }
             }
         }
@@ -129,6 +135,7 @@ struct ContentView: View {
                 isPreviewingCropped: viewModel.isPreviewingCropped,
                 previewCroppedImage: viewModel.previewCroppedImage,
                 allowHorizontalHandles: viewModel.options.cropHorizontalBorders,
+                isDeletingOriginals: viewModel.isDeletingOriginals,
                 onUpdateInsets: { updated in
                     viewModel.updateActiveInsets(for: selectedItem.id, insets: updated)
                 },
@@ -140,6 +147,11 @@ struct ContentView: View {
                 },
                 onResetOriginal: {
                     viewModel.resetCurrentToOriginal()
+                },
+                onDeleteOriginal: {
+                    Task {
+                        await viewModel.deleteCurrentOriginal()
+                    }
                 }
             )
             .padding(.top, 4)
@@ -155,6 +167,32 @@ struct ContentView: View {
                         viewModel.removeItem(id)
                     }
                 )
+            }
+
+            if viewModel.items.count > 1 && viewModel.deletableSavedOriginalCount > 0 {
+                Button(role: .destructive) {
+                    Task {
+                        await viewModel.deleteAllSavedOriginals()
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        if viewModel.isDeletingOriginals {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Image(systemName: "trash")
+                        }
+                        Text("一键删除已保存的原图 (\(viewModel.deletableSavedOriginalCount))")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .foregroundStyle(.red)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .capsule)
+                .disabled(viewModel.isDeletingOriginals)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 
             bottomActionBar(selectedItem: selectedItem)
