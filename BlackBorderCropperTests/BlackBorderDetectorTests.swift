@@ -67,6 +67,79 @@ struct BlackBorderDetectorTests {
         #expect(strictResult.cropRect.maxY == 975)
     }
 
+    @Test("Ignores floating top navigation buttons and page counter inside black bar")
+    func ignoresTopNavigationBarAndPageBadgeInsideBlackBorder() throws {
+        let image = try makeTestImage(width: 470, height: 1024) { pixel in
+            // Status bar (y=26..44)
+            if pixel.y >= 26 && pixel.y <= 44 && (pixel.x < 90 || pixel.x > 360) {
+                return (245, 245, 245, 255)
+            }
+            // Back button "<" on left and "找相似" pill on right (y=75..112)
+            if pixel.y >= 75 && pixel.y <= 112 && ((pixel.x >= 16 && pixel.x <= 50) || (pixel.x >= 380 && pixel.x <= 455)) {
+                return (40, 42, 50, 255)
+            }
+            // Page indicator "7/7" (y=124..142)
+            if pixel.y >= 124 && pixel.y <= 142 && pixel.x >= 425 && pixel.x <= 458 {
+                return (180, 180, 180, 255)
+            }
+            // Main 3:4 photo (y=197..826)
+            if pixel.y >= 197 && pixel.y <= 826 {
+                return (210, 175, 140, 255)
+            }
+            return (0, 0, 0, 255)
+        }
+
+        let result = detector.detect(in: image, options: CropOptions())
+        #expect(result.detectedBorders == true)
+        #expect(result.cropRect == CGRect(x: 0, y: 197, width: 470, height: 630))
+    }
+
+    @Test("Ignores bottom dashed progress indicator and toolbar buttons inside black bar")
+    func ignoresBottomProgressBarAndActionButtonsInsideBlackBorder() throws {
+        let image = try makeTestImage(width: 470, height: 1024) { pixel in
+            // Status bar
+            if pixel.y >= 26 && pixel.y <= 43 && (pixel.x < 90 || pixel.x > 360) {
+                return (255, 255, 255, 255)
+            }
+            // Main photo (y=153..781)
+            if pixel.y >= 153 && pixel.y <= 781 {
+                return (140, 185, 225, 255)
+            }
+            // Full-width dashed progress line (y=921..924)
+            if pixel.y >= 921 && pixel.y <= 924 && (pixel.x % 20 < 14) {
+                return (160, 160, 160, 255)
+            }
+            // Bottom action buttons (close, camera, play/download) at y=944..990
+            if pixel.y >= 944 && pixel.y <= 990 && (pixel.x < 60 || pixel.x > 290) {
+                return (45, 45, 50, 255)
+            }
+            return (0, 0, 0, 255)
+        }
+
+        let result = detector.detect(in: image, options: CropOptions())
+        #expect(result.detectedBorders == true)
+        #expect(result.cropRect == CGRect(x: 0, y: 153, width: 470, height: 629))
+    }
+
+    @Test("Preserves two stacked dense photos separated by a dark divider")
+    func preservesTwoStackedPhotosWithDarkDivider() throws {
+        let image = try makeTestImage(width: 400, height: 1000) { pixel in
+            // Top photo (y=100..440, 34% height, 100% dense)
+            if pixel.y >= 100 && pixel.y < 440 {
+                return (180, 120, 100, 255)
+            }
+            // Bottom photo (y=480..860, 38% height, 100% dense)
+            if pixel.y >= 480 && pixel.y < 860 {
+                return (100, 150, 200, 255)
+            }
+            return (0, 0, 0, 255)
+        }
+
+        let result = detector.detect(in: image, options: CropOptions())
+        #expect(result.detectedBorders == true)
+        #expect(result.cropRect == CGRect(x: 0, y: 100, width: 400, height: 760))
+    }
+
     @Test("Preserves full-bleed image when no black borders exist")
     func preservesFullBleedImage() throws {
         let image = try makeTestImage(width: 300, height: 600) { _ in

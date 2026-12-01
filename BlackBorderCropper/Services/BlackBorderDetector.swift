@@ -1,8 +1,21 @@
 import CoreGraphics
 import Foundation
 
-/// Detects solid and near-black letterbox borders on screenshots.
+/// Detects solid and near-black letterbox borders on screenshots, using vertical
+/// content segmentation to isolate the primary photo/video frame from floating UI
+/// overlays (status bar, navigation buttons, page counters, progress bars, toolbars,
+/// and Home Indicator) inside black bars.
 struct BlackBorderDetector: Sendable {
+    private struct VerticalSegment {
+        let start: Int
+        let end: Int
+        let height: Int
+        let heightFraction: Double
+        let meanRatio: Double
+        let denseRatio: Double
+        let score: Double
+    }
+
     /// Analyzes a `.up`-oriented `CGImage` and returns the detected content bounds.
     func detect(in cgImage: CGImage, options: CropOptions = CropOptions()) -> CropDetectionResult {
         let width = cgImage.width
@@ -65,9 +78,14 @@ struct BlackBorderDetector: Sendable {
             }
         }
 
-        guard var top = isBlackRow.firstIndex(of: false),
-              var bottom = isBlackRow.lastIndex(of: false),
-              top < bottom else {
+        // Extract contiguous non-black vertical segments.
+        let rawSegments = extractSegments(
+            isBlackRow: isBlackRow,
+            rowNonBlackRatio: rowNonBlackRatio,
+            imageHeight: height
+        )
+
+        guard let firstSegment = rawSegments.first, let lastSegment = rawSegments.last else {
             // Image is completely black/empty; do not collapse.
             return CropDetectionResult(
                 pixelSize: fullSize,
@@ -77,58 +95,19 @@ struct BlackBorderDetector: Sendable {
             )
         }
 
-        if options.ignoreSystemChrome {
-            let minBlackBand = max(8, Int(Double(height) * 0.02))
+        let top: Int
+        let bottom: Int
 
-            // 1. Skip iOS status bar / Dynamic Island when sitting inside a black top bar.
-            let statusBarMaxY = Int(Double(height) * 0.08)
-            let topSearchLimit = min(height, Int(Double(height) * 0.14))
-            if top < statusBarMaxY {
-                var y = top
-                while y < topSearchLimit {
-                    if isBlackRow[y] {
-                        var bandEnd = y
-                        while bandEnd < height && isBlackRow[bandEnd] {
-                            bandEnd += 1
-                        }
-                        if bandEnd - y >= minBlackBand {
-                            top = bandEnd
-                            break
-                        }
-                        y = bandEnd
-                    } else {
-                        if rowNonBlackRatio[y] > 0.35 || y >= statusBarMaxY {
-                            break
-                        }
-                        y += 1
-                    }
-                }
-            }
-
-            // 2. Skip iOS Home Indicator pill when sitting inside a black bottom bar.
-            let homeZoneMinY = height - Int(Double(height) * 0.055)
-            let bottomSearchMinY = max(0, height - Int(Double(height) * 0.11))
-            if bottom >= homeZoneMinY {
-                var y = bottom
-                while y >= bottomSearchMinY {
-                    if isBlackRow[y] {
-                        var bandStart = y
-                        while bandStart >= 0 && isBlackRow[bandStart] {
-                            bandStart -= 1
-                        }
-                        if y - bandStart >= minBlackBand {
-                            bottom = bandStart
-                            break
-                        }
-                        y = bandStart
-                    } else {
-                        if rowNonBlackRatio[y] > 0.48 || y < homeZoneMinY {
-                            break
-                        }
-                        y -= 1
-                    }
-                }
-            }
+        if options.ignoreSystemChrome && rawSegments.count > 1 {
+            let bounds = isolatePrimaryContentBounds(
+                segments: rawSegments,
+                imageHeight: height
+            )
+            top = bounds.top
+            bottom = bounds.bottom
+        } else {
+            top = firstSegment.start
+            bottom = lastSegment.end
         }
 
         // Guard against over-cropping or collapsing content.
@@ -213,6 +192,122 @@ struct BlackBorderDetector: Sendable {
             detectedBorders: detected
         )
     }
+
+    // MARK: - Vertical Segmentation & Floating UI Chrome Filtering
+
+    private func extractSegments(
+        isBlackRow: [Bool],
+        rowNonBlackRatio: [Double],
+        imageHeight: Int
+    ) -> [VerticalSegment] {
+        var ranges: [(start: Int, end: Int)] = []
+        var y = 0
+        while y < imageHeight {
+            if isBlackRow[y] {
+                y += 1
+                continue
+            }
+            let start = y
+            while y < imageHeight && !isBlackRow[y] {
+                y += 1
+            }
+            ranges.append((start: start, end: y - 1))
+        }
+
+        guard !ranges.isEmpty else { return [] }
+
+        // Bridge ultra-thin dark scanlines inside a photo (<= 0.4% height) without bridging real UI margins.
+        let tinyGapLimit = max(2, Int(Double(imageHeight) * 0.004))
+        var mergedRanges: [(start: Int, end: Int)] = []
+        for range in ranges {
+            if let last = mergedRanges.last, range.start - last.end - 1 <= tinyGapLimit {
+                mergedRanges[mergedRanges.count - 1].end = range.end
+            } else {
+                mergedRanges.append(range)
+            }
+        }
+
+        return mergedRanges.map { range in
+            let segHeight = range.end - range.start + 1
+            var ratioSum = 0.0
+            var denseRows = 0
+            for r in range.start...range.end {
+                let ratio = rowNonBlackRatio[r]
+                ratioSum += ratio
+                if ratio >= 0.70 {
+                    denseRows += 1
+                }
+            }
+            let meanRatio = ratioSum / Double(segHeight)
+            let denseRatio = Double(denseRows) / Double(segHeight)
+            let heightFraction = Double(segHeight) / Double(imageHeight)
+            let score = Double(segHeight) * (0.35 + 0.65 * meanRatio)
+
+            return VerticalSegment(
+                start: range.start,
+                end: range.end,
+                height: segHeight,
+                heightFraction: heightFraction,
+                meanRatio: meanRatio,
+                denseRatio: denseRatio,
+                score: score
+            )
+        }
+    }
+
+    private func isolatePrimaryContentBounds(
+        segments: [VerticalSegment],
+        imageHeight: Int
+    ) -> (top: Int, bottom: Int) {
+        // Pick the dominant dense photo/video region as our anchor.
+        var primaryIndex = 0
+        for i in 1..<segments.count where segments[i].score > segments[primaryIndex].score {
+            primaryIndex = i
+        }
+        let primary = segments[primaryIndex]
+
+        let minClearGap = max(6, Int(Double(imageHeight) * 0.006))
+        let topMarginLimit = Int(Double(imageHeight) * 0.38)
+        let bottomMarginStart = Int(Double(imageHeight) * 0.62)
+
+        func isFloatingOverlay(_ seg: VerticalSegment) -> Bool {
+            seg.heightFraction <= 0.085
+                || (seg.heightFraction <= 0.16 && seg.meanRatio <= 0.65)
+                || (seg.denseRatio < 0.25 && seg.heightFraction < primary.heightFraction * 0.45)
+        }
+
+        // Expand upward from the primary segment; stop as soon as we hit a floating UI overlay in the top black margin.
+        var keepStart = primaryIndex
+        if primaryIndex > 0 {
+            for i in stride(from: primaryIndex - 1, through: 0, by: -1) {
+                let candidate = segments[i]
+                let gap = segments[keepStart].start - candidate.end - 1
+                let inTopMargin = candidate.end <= topMarginLimit
+                if gap >= minClearGap && inTopMargin && isFloatingOverlay(candidate) {
+                    break
+                }
+                keepStart = i
+            }
+        }
+
+        // Expand downward from the primary segment; stop as soon as we hit a floating UI overlay in the bottom black margin.
+        var keepEnd = primaryIndex
+        if primaryIndex + 1 < segments.count {
+            for i in (primaryIndex + 1)..<segments.count {
+                let candidate = segments[i]
+                let gap = candidate.start - segments[keepEnd].end - 1
+                let inBottomMargin = candidate.start >= bottomMarginStart
+                if gap >= minClearGap && inBottomMargin && isFloatingOverlay(candidate) {
+                    break
+                }
+                keepEnd = i
+            }
+        }
+
+        return (top: segments[keepStart].start, bottom: segments[keepEnd].end)
+    }
+
+    // MARK: - Bitmap Rendering
 
     private func renderRGBA(cgImage: CGImage, width: Int, height: Int) -> [UInt8]? {
         let bytesPerRow = width * 4

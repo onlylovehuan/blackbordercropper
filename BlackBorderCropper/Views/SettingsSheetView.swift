@@ -35,13 +35,13 @@ struct SettingsSheetView: View {
                     }
                     .padding(.vertical, 4)
 
-                    Toggle("忽略顶部状态栏与底部小白条", isOn: $options.ignoreSystemChrome)
+                    Toggle("智能过滤黑边内按钮与状态栏", isOn: $options.ignoreSystemChrome)
 
                     Toggle("同时裁剪左右黑边", isOn: $options.cropHorizontalBorders)
                 } header: {
                     Text("自动检测设置")
                 } footer: {
-                    Text("数值越大，越深灰的暗色边框也会被识别为黑边。开启“忽略顶部状态栏与底部小白条”可自动跳过全屏截图中的时间、电量与底部指示条。")
+                    Text("数值越大，越深灰的暗色边框也会被识别为黑边。开启“智能过滤黑边内按钮与状态栏”会自动识别主画面并跳过黑边区域里的顶部状态栏、返回/找相似按钮、页码、进度条、底部操作栏及小白条。")
                 }
 
                 Section {

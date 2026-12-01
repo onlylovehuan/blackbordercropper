@@ -28,8 +28,8 @@ struct CropBlackBordersIntent: AppIntent {
     var blackThreshold: Int
 
     @Parameter(
-        title: "忽略状态栏与小白条",
-        description: "自动跳过黑边内的顶部状态栏与底部指示条",
+        title: "过滤黑边内按钮与状态栏",
+        description: "自动定位主画面并跳过黑边内的状态栏、返回/找相似按钮、页码、进度条、底部工具栏及小白条",
         default: true
     )
     var ignoreSystemChrome: Bool
